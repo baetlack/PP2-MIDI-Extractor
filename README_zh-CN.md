@@ -1,6 +1,10 @@
 # PP2 MIDI 提取器
 
-[English](README.md)
+![AI Generated](https://img.shields.io/badge/AI-Generated-blue)
+
+[English](README_en.md) · [项目主页](README.md)
+
+> **AI 生成声明：** 本项目由 baetlack 提出需求并验证原始提取方案，项目代码及文档主要由 OpenAI ChatGPT 生成。AI 生成内容可能存在缺陷，欢迎提交 Issue 或 PR。
 
 用于从 Roland Piano Partner 2 安卓备份中提取标准 MIDI 的非官方离线工具。
 
