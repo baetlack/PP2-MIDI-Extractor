@@ -48,12 +48,12 @@ def extract(source, output, log=lambda _: None):
         with zipfile.ZipFile(source) as z:
             entries = [i for i in z.infolist() if not i.is_dir() and i.filename.lower().endswith('.bak') and PACKAGE in i.filename.lower()]
             if not entries:
-                raise ValueError('No Piano Partner 2 BAK found in ZIP.')
+                raise ValueError('ZIP 中未找到 Piano Partner 2 的 BAK 备份文件。')
             for entry in entries:
                 log(entry.filename)
                 save(z.read(entry))
     elif source.suffix.lower() == '.bak':
         save(source.read_bytes())
     else:
-        raise ValueError('Select a ZIP or BAK file.')
+        raise ValueError('请选择 ZIP 或 BAK 文件。')
     return results
