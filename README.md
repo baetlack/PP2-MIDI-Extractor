@@ -1,21 +1,25 @@
-# PP2 MIDI Extractor
+# PP2 MIDI 提取器
 
-[简体中文](README_zh-CN.md)
+![AI Generated](https://img.shields.io/badge/AI-Generated-blue)
 
-An unofficial, offline desktop utility for recovering embedded Standard MIDI Files from Roland Piano Partner 2 Android backups.
+[English](README_en.md)
 
-## Usage
+> **AI 生成声明：** 本项目由 baetlack 提出需求并验证原始提取方案，项目代码及文档主要由 OpenAI ChatGPT 生成。AI 生成内容可能存在缺陷，欢迎提交 Issue 或 PR。
 
-Download the Windows executable from the repository's Releases page (after the first release is built). Open it, select a Xiaomi local backup ZIP or a PP2 BAK file, choose an output directory and click **Extract MIDI**. Existing files are not overwritten. No Python installation is required for the executable.
+用于从 Roland Piano Partner 2 安卓备份中提取标准 MIDI 的非官方离线工具。
 
-## Compatibility
+## 使用方法
 
-The extraction approach was reported working with a Xiaomi 15 / Android 16 local backup. Other backup formats are unverified. Only uncompressed embedded MIDI chunks are supported; encrypted or internally compressed data is not decoded. Chunk structure is checked, not every MIDI event. File order reflects byte offsets, not recording dates. Large BAK files are loaded into memory. No network access, root or ADB is required by the extractor. Original backups are read-only.
+在 GitHub Releases 下载 Windows EXE（首次发布构建完成后可用），双击启动，选择小米本地备份 ZIP 或 PP2 BAK，选择输出目录，点击「提取 MIDI」。默认输出至备份同级 PP2_MIDI_Output 文件夹，不覆盖已有文件。
 
-## Development
+## 兼容性与原理
 
-Python 3.10+ with Tkinter. Run `python src/main.py`. Test with `python -m unittest discover -s tests -v`. On Windows run `build.bat` to create an executable in `dist/`. GitHub Actions builds on manual dispatch, pull requests and version tags; version tags also publish a release.
+用户已验证小米 15 / Android 16 本地备份的提取路线。其他设备尚未验证。程序扫描 MThd 和 MTrk 数据块，检查块长度并保存原始字节，不逐一校验 MIDI 事件，不支持内部压缩或加密数据。编号按扫描顺序而非录音日期。BAK 整体读入内存。无需 Root、ADB 或联网，不修改原备份。
 
-## License
+## 开发与构建
 
-MIT (see LICENSE). Independent project; not affiliated with Roland or Xiaomi. Product names belong to their respective owners.
+需要 Python 3.10+ 和 Tkinter。运行 `python src/main.py` 启动；`python -m unittest discover -s tests -v` 测试；Windows 双击 `build.bat` 构建。GitHub Actions 支持手动构建，推送 v 开头的标签自动发布 EXE。
+
+## 许可
+
+MIT。非 Roland 或小米官方项目。
